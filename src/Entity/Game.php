@@ -13,13 +13,13 @@ class Game
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 100)]
+    #[ORM\Column(length: 100, nullable: false)]
     private ?string $name_game = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50, nullable: false)]
     private ?string $duration = null;
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: false)]
     private ?int $age_min = null;
 
     #[ORM\Column(nullable: true)]
