@@ -14,7 +14,7 @@ class Game
     private ?int $id = null;
 
     #[ORM\Column(length: 100, nullable: false)]
-    private ?string $name_game = null;
+    private ?string $nameGame = null;
 
     #[ORM\Column(length: 50, nullable: false)]
     private ?string $duration = null;
@@ -32,12 +32,12 @@ class Game
 
     public function getNameGame(): ?string
     {
-        return $this->name_game;
+        return $this->nameGame;
     }
 
-    public function setNameGame(string $name_game): static
+    public function setNameGame(string $nameGame): static
     {
-        $this->name_game = $name_game;
+        $this->nameGame = $nameGame;
 
         return $this;
     }

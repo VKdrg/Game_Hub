@@ -15,7 +15,7 @@ class Reservation
     private ?int $id = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-    private ?\DateTimeImmutable $time_resa = null;
+    private ?\DateTimeImmutable $timeResa = null;
 
     #[ORM\ManyToOne(inversedBy: 'reservation')]
     #[ORM\JoinColumn(nullable: false)]
@@ -32,12 +32,12 @@ class Reservation
 
     public function getTimeResa(): ?\DateTimeImmutable
     {
-        return $this->time_resa;
+        return $this->timeResa;
     }
 
-    public function setTimeResa(\DateTimeImmutable $time_resa): static
+    public function setTimeResa(\DateTimeImmutable $timeResa): static
     {
-        $this->time_resa = $time_resa;
+        $this->timeResa = $timeResa;
 
         return $this;
     }

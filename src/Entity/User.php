@@ -17,10 +17,10 @@ class User
     private ?int $id = null;
 
     #[ORM\Column(length: 50, nullable: false)]
-    private ?string $last_name = null;
+    private ?string $lastName = null;
 
     #[ORM\Column(length: 50, nullable: false)]
-    private ?string $first_name = null;
+    private ?string $firstName = null;
 
     #[ORM\Column(length: 100, nullable: false, unique: true)]
     private ?string $email = null;
@@ -50,25 +50,23 @@ class User
 
     public function getLastName(): ?string
     {
-        return $this->last_name;
+        return $this->lastName;
     }
 
-    public function setLastName(string $last_name): static
+    public function setLastName(string $lastName): static
     {
-        $this->last_name = $last_name;
-
+        $this->lastName = $lastName;
         return $this;
     }
 
     public function getFirstName(): ?string
     {
-        return $this->first_name;
+        return $this->firstName;
     }
 
-    public function setFirstName(string $first_name): static
+    public function setFirstName(string $firstName): static
     {
-        $this->first_name = $first_name;
-
+        $this->firstName = $firstName;
         return $this;
     }
 
@@ -80,7 +78,6 @@ class User
     public function setEmail(string $email): static
     {
         $this->email = $email;
-
         return $this;
     }
 
@@ -92,7 +89,6 @@ class User
     public function setPassword(string $password): static
     {
         $this->password = $password;
-
         return $this;
     }
 
@@ -110,7 +106,6 @@ class User
             $this->reservation->add($reservation);
             $reservation->setUser($this);
         }
-
         return $this;
     }
 
@@ -122,7 +117,6 @@ class User
                 $reservation->setUser(null);
             }
         }
-
         return $this;
     }
 }

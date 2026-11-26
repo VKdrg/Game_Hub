@@ -24,6 +24,10 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
+        # All users
+        - { path: ^/game, roles: PUBLIC_ACCESS }
+
+        # Connected users
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
 

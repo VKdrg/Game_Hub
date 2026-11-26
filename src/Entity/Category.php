@@ -14,7 +14,7 @@ class Category
     private ?int $id = null;
 
     #[ORM\Column(length: 100, nullable: false)]
-    private ?string $name_category = null;
+    private ?string $nameCategory = null;
 
     public function getId(): ?int
     {
@@ -23,12 +23,12 @@ class Category
 
     public function getNameCategory(): ?string
     {
-        return $this->name_category;
+        return $this->nameCategory;
     }
 
-    public function setNameCategory(string $name_category): static
+    public function setNameCategory(string $nameCategory): static
     {
-        $this->name_category = $name_category;
+        $this->nameCategory = $nameCategory;
 
         return $this;
     }

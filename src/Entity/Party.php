@@ -17,7 +17,7 @@ class Party
     private ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: false)]
-    private ?string $name_party = null;
+    private ?string $nameParty = null;
 
     #[ORM\Column(nullable: false)]
     private ?int $places = null;
@@ -43,12 +43,12 @@ class Party
 
     public function getNameParty(): ?string
     {
-        return $this->name_party;
+        return $this->nameParty;
     }
 
-    public function setNameParty(string $name_party): static
+    public function setNameParty(string $nameParty): static
     {
-        $this->name_party = $name_party;
+        $this->nameParty = $nameParty;
 
         return $this;
     }
