@@ -1,0 +1,9 @@
+<div class="wrapper">
+    <input type="text" data-model="search" placeholder="Search for games...">
+
+    {% for game in this.game %}
+        {{ component('GameCard', {game: game}) }}
+    {% else %}
+        <p>No games matching search terms.</p>
+    {% endfor %}
+</div>

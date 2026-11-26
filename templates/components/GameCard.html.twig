@@ -1,0 +1,19 @@
+<section id="game-grid">
+    <div class="game-card"> {# NEEDS TO BE UN <a/> to route name:'display_game' #}
+        <img src="" alt="picture of the game box." height="200" width="300">
+        <div class="game-infos">
+            <h3>{{ game.nameGame }}</h3>
+            <p class="duration">Duration : {{ game.duration }}</p>
+
+            {% if game.ageMax %}
+                <p>Age : {{ game.ageMin }} - {{ game.ageMax }}</p>
+            {% else %}
+                <p>Ages {{ game.ageMin }}+</p>
+            {% endif %}
+    
+            {# <div class="tags">
+                <a href="">categories</a>
+            </div> #}
+        </div>
+    </div>
+</section>
