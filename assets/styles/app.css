@@ -1,3 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: 'Archivo';
+    font-weight: 300;
+    color: beige;
+}
+
 body {
-    background-color: skyblue;
+    display: flex;
+    flex-direction: column;
+    /* height: 100vh; */
+    backdrop-filter: blur(48px);
+    background: radial-gradient(circle, #09738B 0%, #0f2259 40%, rgba(2, 0, 36, 1) 98%);
+    background-position: fixed; /* not working */
+    padding: 0rem 9.6rem;
+}
+
+h1 {
+    font-family: 'Archivo Black';
+    font-size: 4rem;
+    text-align: center;
+    color: linen;
+    margin: 3.2rem;
+}
+
+h2 {
+    font-size: 3.2rem;
+    margin: 2.4rem 0rem ;
+}
+
+h3{
+    font-size: 2.4rem;
+    margin: 1.6rem 0rem;
+}
+
+button, input, p {
+    font-size: 1.6rem;
+}
+
+input{
+    background-color: #09738B33;
+    width: 30vw;
+    border: 1px solid linen;
+    border-radius: 2.4rem;
+    padding: 0.8rem 2.4rem;
+    color: linen;
+}
+
+input::placeholder {
+    color: burlywood;
+}
+
+button {
+    background-color: #09738B33;
+}
+
+button:hover {
+    background-color: #09738B4D;
+    color: honeydew;
+}
+
+button:active {
+    background-color: #09738B99;
+    color: burlywood;
+}
+
+a {
+    font-size: 1.6rem;
+    color: linen;
+    text-decoration: underline solid linen 0.5px;
+}
+
+a:hover {
+    color: burlywood;
+}
+
+a:active {
+    color: honeydew;
+}
+
+.wrapper{
+    display: flex;
+    flex-direction: column;
+}
+
+#game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem;
+    /* background-color: #ff69b41A;*/  /* hotpink */
+}
+
+.game-card {
+    display: flex;
+    flex-direction: row;
+    /* width: fit-content; */
+    gap: 4rem;
+    padding: 2.4rem 4rem;
+    border: 1px solid linen;
+    border-radius: 1.6rem;
+    background-color: #09738B33;
+    cursor: pointer;
+
+    .game-infos {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+}
+
+img {
+    border: 1px solid cyan;
+    border-radius: 1.2rem;
 }
