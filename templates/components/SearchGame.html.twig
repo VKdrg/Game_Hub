@@ -1,5 +1,5 @@
 <div class="wrapper">
-    <input type="text" data-model="search" placeholder="Search for games...">
+    <input type="text" data-model="search" placeholder="Type to search...">
 
     {% for game in this.game %}
         {{ component('GameCard', {game: game}) }}

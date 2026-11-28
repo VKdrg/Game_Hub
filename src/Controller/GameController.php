@@ -35,8 +35,8 @@ final class GameController extends AbstractController
             $foundGames = $gameRepository->searchGames($nameGame);
         }
 
-        return $this->render('games/search.html.twig', [
-            'Game' => $foundGames,
+        return $this->render('game/search.html.twig', [
+            'games' => $foundGames,
             'name_game' => $nameGame
         ]);
     }
