@@ -19,11 +19,21 @@ class Party
     #[ORM\Column(length: 255, nullable: false)]
     private ?string $nameParty = null;
 
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $description = null;
+
     #[ORM\Column(nullable: false)]
     private ?int $places = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private ?\DateTimeImmutable $date = null;
+
+    #[ORM\Column(type: Types::BOOLEAN, nullable: false)]
+    private bool $availability = true;
+
+    #[ORM\ManyToOne(inversedBy: 'parties')]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Game $game = null;
 
     /**
      * @var Collection<int, Reservation>
@@ -53,6 +63,18 @@ class Party
         return $this;
     }
 
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
     public function getPlaces(): ?int
     {
         return $this->places;
@@ -73,6 +95,18 @@ class Party
     public function setDate(\DateTimeImmutable $date): static
     {
         $this->date = $date;
+
+        return $this;
+    }
+
+    public function getGame(): ?Game
+    {
+        return $this->game;
+    }
+
+    public function setGame(?Game $game): static
+    {
+        $this->game = $game;
 
         return $this;
     }
@@ -104,6 +138,17 @@ class Party
             }
         }
 
+        return $this;
+    }
+
+    public function getAvailability(): bool
+    {
+        return $this->availability;
+    }
+
+    public function setAvailability(bool $availability): static
+    {
+        $this->availability = $availability;
         return $this;
     }
 }

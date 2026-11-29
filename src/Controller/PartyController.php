@@ -16,26 +16,26 @@ final class PartyController extends AbstractController
     #[Route('/party', name: 'app_party')]
     public function index(PartyRepository $partyRepository): Response
     {
-        $party = $partyRepository->findAll();
-
         return $this->render('party/index.html.twig', [
-            'Party' => $party,
+            'parties' => $partyRepository->findAll(),
         ]);
     }
 
 //_________     DISPLAY PARTY       ___
-    #[Route('/party/{id}/detail', name: 'detail_party', requirements:['id' => '\d+'])]
+    #[Route('/party/{id}', name: 'detail_party', requirements:['id' => '\d+'])]
     public function displayParty(int $id, PartyRepository $partyRepository) : Response {
         // chercher dans la DB
         $party = $partyRepository->find($id);
 
         // vérifier que ça existe
         if (!$party) {
-            $this->addFlash('error', 'Party not found.');
+            throw $this->createNotFoundException('Party not found.');
         }
 
         // envoyer à Twig
-        return $this->render('party/displayParty.html.twig');
+        return $this->render('party/displayParty.html.twig', [
+            'party' => $party,
+        ]);
     }
 
 //_________     SEARCH PARTY       ___

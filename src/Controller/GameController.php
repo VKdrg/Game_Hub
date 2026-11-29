@@ -54,8 +54,10 @@ final class GameController extends AbstractController
             throw $this->createNotFoundException('Game not found.');
         }
 
-        // envoyer à Twig pour le render
-        return $this->render('game/displayGame.html.twig');
+        return $this->render('game/displayGame.html.twig', [
+            'game' => $game,
+            'duration' => $game->getDuration(),
+        ]);
     }
 
 

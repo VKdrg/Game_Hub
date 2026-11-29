@@ -5,12 +5,12 @@
 {% block body %}
     <h1>{{ game.nameGame }}</h1>
     <section>
-        <img src="" alt="image du jeu">
+        <img src="" alt="image du jeu" height="500" width="400">
         <div>
             <h2>Description</h2>
             <p>{{ game.description }}</p>
 
-            <h3>Average game duration : {{ duration }}</h3>
+            <h3>Average game duration : {{ game.duration }}</h3>
 
             {% if game.ageMax %}
                 <p>Age : {{ game.ageMin }} - {{ game.ageMax }}</p>

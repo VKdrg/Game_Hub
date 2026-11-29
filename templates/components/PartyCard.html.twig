@@ -1,0 +1,19 @@
+<div{{ attributes }}>
+    <a href="{{ path('detail_party', { id: party.id }) }}" class="card">
+        <img src="" alt="picture of the event's main game">
+        <div class="infos">
+            <h3>{{ party.nameParty }}</h3>
+
+            {% if party.game %}
+                <h4>{{ party.game.nameGame }}</h4>
+            {% else %}
+                <h4>Game not assigned</h4>
+            {% endif %}
+
+            <p>Available places : {{ party.places }}</p>
+
+            <p>Date : {{ party.date|date('d/m/Y H:i') }}</p>
+        </div>
+
+    </a>
+</div>

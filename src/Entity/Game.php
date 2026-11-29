@@ -3,6 +3,9 @@
 namespace App\Entity;
 
 use App\Repository\GameRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: GameRepository::class)]
@@ -16,6 +19,9 @@ class Game
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $nameGame = null;
 
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $description = null;
+
     #[ORM\Column(length: 50, nullable: false)]
     private ?string $duration = null;
 
@@ -24,6 +30,23 @@ class Game
 
     #[ORM\Column(nullable: true)]
     private ?int $age_max = null;
+
+    #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'games')]
+    #[ORM\JoinTable(
+        name: 'game_category',
+        joinColumns: [new ORM\JoinColumn(name: 'game_id', referencedColumnName: 'id', nullable: true)],
+        inverseJoinColumns: [new ORM\JoinColumn(name: 'category_id', referencedColumnName: 'id', nullable: true)]
+    )]
+    private Collection $categories;
+
+    #[ORM\OneToMany(mappedBy: 'game', targetEntity: Party::class)]
+    private Collection $parties;
+
+    public function __construct()
+    {
+        $this->categories = new ArrayCollection();
+        $this->parties = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -38,6 +61,18 @@ class Game
     public function setNameGame(string $nameGame): static
     {
         $this->nameGame = $nameGame;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
 
         return $this;
     }
@@ -74,6 +109,41 @@ class Game
     public function setAgeMax(?int $age_max): static
     {
         $this->age_max = $age_max;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Category>
+     */
+    public function getCategories(): Collection
+    {
+        return $this->categories;
+    }
+
+    /**
+     * @return Collection<int, Party>
+     */
+    public function getParties(): Collection
+    {
+        return $this->parties;
+    }
+
+    public function addCategory(Category $category): static
+    {
+        if (!$this->categories->contains($category)) {
+            $this->categories->add($category);
+            $category->addGame($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCategory(Category $category): static
+    {
+        if ($this->categories->removeElement($category)) {
+            $category->removeGame($this);
+        }
 
         return $this;
     }

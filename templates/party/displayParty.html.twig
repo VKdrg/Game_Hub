@@ -1,0 +1,29 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ party.nameParty }}{% endblock %}
+
+{% block body %}
+    {% for message in app.flashes('success') %}
+        <p class="alert alert-success">{{ message }}</p>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <p class="alert alert-danger">{{ message }}</p>
+    {% endfor %}
+
+    <h1>{{ party.nameParty }}</h1>
+    <h2>Game: {{ party.game ? party.game.nameGame : 'Not assigned' }}</h2>
+    <h3>Date : {{ party.date|date('d/m/Y H:i') }}</h3>
+    <h3>Available places : {{ party.places }}</h3>
+
+    <h3>Description</h3>
+    <p>{{ party.description ?? 'No description available.' }}</p>
+    
+    {% if app.user %}
+        <form action="{{ path('app_resa', { id: party.id }) }}" method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('resa_' ~ party.id) }}">
+            <button type="submit">Reserve</button>
+        </form>
+    {% else %}
+        <p><a href="{{ path('app_login') }}">Log in to reserve</a></p>
+    {% endif %}
+{% endblock %}

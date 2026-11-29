@@ -16,10 +16,10 @@ html {
 body {
     display: flex;
     flex-direction: column;
-    /* height: 100vh; */
+    height: 100vh;
     backdrop-filter: blur(48px);
     background: radial-gradient(circle, #09738B 0%, #0f2259 40%, rgba(2, 0, 36, 1) 98%);
-    background-position: fixed; /* not working */
+    background-attachment: fixed;
     padding: 0rem 9.6rem;
 }
 
@@ -61,6 +61,11 @@ input::placeholder {
 
 button {
     background-color: #09738B33;
+    color: beige;
+    padding: 0.8rem 2.4rem;
+    border: 1px solid linen;
+    border-radius: 2.4rem;
+    margin: 4rem 0;
 }
 
 button:hover {
@@ -76,6 +81,10 @@ button:active {
 a {
     font-size: 1.6rem;
     color: linen;
+    text-decoration: none;
+}
+
+.underline {
     text-decoration: underline solid linen 0.5px;
 }
 
@@ -96,10 +105,9 @@ a:active {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 4rem;
-    /* background-color: #ff69b41A;*/  /* hotpink */
 }
 
-.game-card {
+.card {
     display: flex;
     flex-direction: row;
     width: 100%;
@@ -109,12 +117,12 @@ a:active {
     border-radius: 1.6rem;
     background-color: #09738B33;
     cursor: pointer;
-
-    .game-infos {
-        display: flex;
-        flex-direction: column;
-        gap: 0.8rem;
-    }
+    margin: 2rem 0;
+}
+.infos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
 }
 
 img {

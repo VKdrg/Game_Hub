@@ -6,11 +6,16 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Symfony\Component\Validator\Constraints as Assert;
 use App\Repository\UserRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
-class User
+class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    public const PASSWORD_PATTERN = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{12,}$/';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -27,7 +32,7 @@ class User
 
     #[ORM\Column(length: 255, nullable: false)]
     #[Assert\Regex(
-        pattern: '/^(?=.[a-z])(?=.[A-Z])(?=.\d)(?=.[@$!%?&])[A-Za-z\d@$!%?&]{12,}$/',
+        pattern: self::PASSWORD_PATTERN,
         message: "Invalid Password."
     )]
     private ?string $password = null;
@@ -37,6 +42,12 @@ class User
      */
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'user')]
     private Collection $reservation;
+
+    #[ORM\Column(nullable: false)]
+    private array $role = [];
+
+    #[ORM\Column(type: Types::BOOLEAN, nullable: false)]
+    private ?bool $isConfirmed = null;
 
     public function __construct()
     {
@@ -81,6 +92,11 @@ class User
         return $this;
     }
 
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email;
+    }
+
     public function getPassword(): ?string
     {
         return $this->password;
@@ -117,6 +133,37 @@ class User
                 $reservation->setUser(null);
             }
         }
+        return $this;
+    }
+
+    public function getRoles(): array
+    {
+        $role = $this->role;
+        $role[] = 'ROLE_USER';
+        return array_unique($role);
+    }
+
+    public function setRole(array $role): static
+    {
+        $this->role = $role;
+
+        return $this;
+    }
+
+    public function eraseCredentials(): void
+    {
+        // throw new \Exception('Not implemented');
+    }
+
+    public function isConfirmed(): ?bool
+    {
+        return $this->isConfirmed;
+    }
+
+    public function setIsConfirmed(bool $isConfirmed): static
+    {
+        $this->isConfirmed = $isConfirmed;
+
         return $this;
     }
 }

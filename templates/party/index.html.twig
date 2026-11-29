@@ -1,7 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello PartyController!{% endblock %}
+{% block title %}Upcoming parties{% endblock %}
 
 {% block body %}
+    <h1>List of upcoming parties</h1>
 
+    {% for party in parties %}
+        {{ component('PartyCard', { party: party }) }}
+    {% else %}
+        <p>No upcoming parties.</p>
+    {% endfor %}
+    
 {% endblock %}
