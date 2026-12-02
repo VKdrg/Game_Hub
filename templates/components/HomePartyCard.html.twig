@@ -1,0 +1,14 @@
+<a href="{{ path('detail_party', {id: party.id}) }}" class="party-home-card">
+    <h3>{{ party.nameParty }}</h3>
+    
+    <div class="secondary-infos">
+        {% if party.game %}
+            <p class="game-info">{{ party.game.nameGame }}</p>
+        {% else %}
+            <p class="game-info">Game not assigned</p>
+        {% endif %}
+
+        <p>{{ party.date|date('d/m/Y H:i') }}</p>
+    </div>
+
+</a>

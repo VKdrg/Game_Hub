@@ -3,6 +3,8 @@
 {% block title %}{{ game.nameGame }}{% endblock %}
 
 {% block body %}
+    {{ component('Header') }}
+
     <h1>{{ game.nameGame }}</h1>
     <section>
         <img src="" alt="image du jeu" height="500" width="400">
@@ -21,4 +23,5 @@
         </div>
     </section>
 
+    {{ component('Footer') }}
 {% endblock %}

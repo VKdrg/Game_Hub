@@ -24,6 +24,6 @@ final class SearchGame
         if ($this->search === '') {
             return $this->gameRepository->findAll();
         }
-        return $this->gameRepository->searchGame($this->search);
+        return $this->gameRepository->searchGames($this->search);
     }
 }

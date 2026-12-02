@@ -3,8 +3,11 @@
 {% block title %}Catalogue GameHub{% endblock %}
 
 {% block body %}
+    {{ component('Header') }}
+
     <h1>Catalogue de jeux</h1>
 
     {{ component('SearchGame') }}
 
+    {{ component('Footer') }}
 {% endblock %}

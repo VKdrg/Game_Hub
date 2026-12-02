@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GameHub{% endblock %}
+
+{% block body %}
+    {{  component('Header') }}
+
+    <h1>Welcome to GameHub !</h1>
+
+    <section class="index-section">
+        <h2>Upcoming parties</h2>
+        <div class="gallery">
+            {% for party in parties %}
+                {{ component('HomePartyCard', { party: party }) }}
+            {% else %}
+                <p>No upcoming parties.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="index-section">
+        <h2>Most popular games</h2>
+        <div class="gallery">
+            {% for game in games %}
+                {{ component('HomeGameCard', { game: game }) }}
+            {% else %}
+                <p>No games available.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    {{ component('Footer') }}
+{% endblock %}

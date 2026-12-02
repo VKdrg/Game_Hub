@@ -16,11 +16,12 @@ html {
 body {
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    min-height: 100dvh;
     backdrop-filter: blur(48px);
-    background: radial-gradient(circle, #09738B 0%, #0f2259 40%, rgba(2, 0, 36, 1) 98%);
+    background: radial-gradient(circle, #09738B 0%, #0f2259 40%, #020024 98%);
     background-attachment: fixed;
     padding: 0rem 9.6rem;
+    position: relative;
 }
 
 h1 {
@@ -28,24 +29,46 @@ h1 {
     font-size: 4rem;
     text-align: center;
     color: linen;
-    margin: 3.2rem;
+    margin: 8rem 0 4rem 0;
 }
 
 h2 {
     font-size: 3.2rem;
-    margin: 2.4rem 0rem ;
+    margin: 2.4rem 0rem;
+    font-weight: 800;
+    color: linen;
 }
 
-h3{
+h3 {
     font-size: 2.4rem;
     margin: 1.6rem 0rem;
+    font-weight: 650;
 }
 
-button, input, p {
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3.2rem 0;
+    background-color: #020024;
+    backdrop-filter: blur(24px);
+    filter: drop-shadow(0px 8px 24px #02002466);
+    position: sticky;
+}
+
+nav {
+    display: flex;
+    gap: 4rem;
+}
+
+button,
+input,
+p,
+.alert {
     font-size: 1.6rem;
 }
 
-input{
+input {
     background-color: #09738B33;
     width: 30vw;
     border: 1px solid linen;
@@ -84,10 +107,6 @@ a {
     text-decoration: none;
 }
 
-.underline {
-    text-decoration: underline solid linen 0.5px;
-}
-
 a:hover {
     color: burlywood;
 }
@@ -96,36 +115,179 @@ a:active {
     color: honeydew;
 }
 
-.wrapper{
-    display: flex;
-    flex-direction: column;
+img {
+    border: 1px solid cyan;
+    border-radius: 1.2rem;
+    background-color: #09738B66;
 }
 
-#game-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 4rem;
+footer {
+    display: flex;
+    justify-content: space-between;
+    background-color: #020024;
+    backdrop-filter: blur(24px);
+    filter: drop-shadow(0px -8px 24px #02002466);
+    padding: 1.6rem 9.6rem;
+    width: 90%;
+    margin-top: auto;
+
+    a,
+    p {
+        width: fit-content;
+    }
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+}
+
+.index-section {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+
+    .gallery {
+        display: flex;
+        flex-direction: row;
+        gap: 4rem;
+        overflow-x: scroll;
+    }
+
+    .gallery::-webkit-scrollbar {
+        opacity: 0;
+    }
+}
+
+.index-section+.index-section {
+    margin-top: 4rem;
+}
+
+.game-home-card, .party-home-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3.2rem 4rem;
+    border: 1px solid linen;
+    border-radius: 1.6rem;
+    background-color: #02002433;
+    margin: 2rem 0;
+}
+
+.party-home-card:hover, .game-home-card:hover {
+    border-color: burlywood;
+    filter: drop-shadow(8px 8px 16px #02002499);
+}
+
+.party-home-card{
+    h3 {
+        margin-top: 0;
+        width: 32rem;
+    }
+}
+
+.age-info, .game-info{
+    font-weight: 500;
+}
+
+.game-home-card {
+    h3 {
+        margin-top: 1.6rem;
+        width: 32rem;
+    }
+}
+
+.secondary-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
 }
 
 .card {
     display: flex;
     flex-direction: row;
-    width: 100%;
     gap: 4rem;
     padding: 2.4rem 4rem;
     border: 1px solid linen;
     border-radius: 1.6rem;
-    background-color: #09738B33;
-    cursor: pointer;
+    background-color: #02002433;
     margin: 2rem 0;
+    width: 100%;
+
+    h3 {
+        width: 32rem;
+    }
 }
+
+.card:hover{
+    border-color: burlywood;
+} 
+
 .infos {
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
 }
 
-img {
-    border: 1px solid cyan;
-    border-radius: 1.2rem;
+#game-grid {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 20%;
+    gap: 4rem;
+    justify-content: center;
+}
+
+#register-form {
+    margin-top: 8rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4rem;
+    width: 75%;
+    align-self: center;
+
+    input {
+        width: 40%;
+    }
+
+    input:nth-child(4) {
+        width: 100%;
+    }
+
+    button {
+        margin: 0;
+    }
+}
+
+#login-form {
+    margin-top: 8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3.2rem;
+}
+
+.underline {
+    text-decoration: underline solid linen 0.5px;
+}
+
+.menu-main {
+    font-size: 2.4rem;
+    font-weight: 900;
+}
+
+.menu-link {
+    font-size: 2.4rem;
+}
+
+.alert {
+    border-left: 2px solid linen;
+    background-color: #09738B99;
+    width: fit-content;
+    padding: 1.6rem 4rem 1.6rem 3.2rem;
+    position: absolute;
+    bottom: 3.2rem;
+    right: 3.2rem;
 }

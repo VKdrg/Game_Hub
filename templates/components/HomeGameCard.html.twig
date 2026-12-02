@@ -1,0 +1,14 @@
+<a href="{{ path('display_game', {id: game.id}) }}" class="game-home-card">
+    <h3>{{ game.nameGame }}</h3>
+    
+    <div class="secondary-infos">
+        {% if game.ageMax %}
+            <p class="age-info">Age : {{ game.ageMin }} - {{ game.ageMax }}</p>
+        {% else %}
+            <p class="age-info">Ages {{ game.ageMin }}+</p>
+        {% endif %}
+
+        <p>Duration : {{ game.duration }}</p>
+    </div>
+
+</a>

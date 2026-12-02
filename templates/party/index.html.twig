@@ -3,6 +3,7 @@
 {% block title %}Upcoming parties{% endblock %}
 
 {% block body %}
+    {{ component('Header') }}
     <h1>List of upcoming parties</h1>
 
     {% for party in parties %}
@@ -10,5 +11,7 @@
     {% else %}
         <p>No upcoming parties.</p>
     {% endfor %}
+
+    {{ component('Footer') }}
     
 {% endblock %}

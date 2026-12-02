@@ -15,6 +15,7 @@ final class GameController extends AbstractController
 {
 //_________     DISPLAY GAMES       ___
     #[Route('/game', name: 'app_game')]
+    #[isgranted]
     public function index(GameRepository $gameRepository): Response
     {
         $games = $gameRepository->findAll();

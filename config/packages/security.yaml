@@ -22,8 +22,10 @@ security:
                 login_path: app_login
                 check_path: app_login
                 enable_csrf: true
+                default_target_path: /
             logout:
                 path: app_logout
+                target: /
                 # where to redirect after logout
                 # target: app_any_route
 
@@ -36,12 +38,23 @@ security:
     # Note: Only the *first* matching rule is applied
     access_control:
         # All users
+        - { path: ^/, roles: PUBLIC_ACCESS }
         - { path: ^/game, roles: PUBLIC_ACCESS }
+        - { path: ^/party/search, roles: PUBLIC_ACCESS }
 
         # Connected users
-        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/party, roles: ROLE_USER }
+        - { path: ^/party/\d+$, roles: ROLE_USER }
         # - { path: ^/profile, roles: ROLE_USER }
 
+        # Admin only
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/party/create, roles: ROLE_ADMIN }
+        - { path: ^/party/\d+/edit, roles: ROLE_ADMIN }
+        - { path: ^/party/delete, roles: ROLE_ADMIN }
+        - { path: ^/game/create, roles: ROLE_ADMIN }
+        - { path: ^/game/\d+/edit, roles: ROLE_ADMIN }
+        - { path: ^/game/delete, roles: ROLE_ADMIN }
 when@test:
     security:
         password_hashers:

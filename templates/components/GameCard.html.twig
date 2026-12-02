@@ -1,6 +1,6 @@
 <section id="game-grid">
     <a href="{{ path('display_game', {id: game.id}) }}" class="card">
-        <img src="" alt="picture of the game box." height="200" width="300">
+        <img src="{{ asset('img/' ~ game.nameGame|slug|lower ~ '.webp') }}" alt="picture of {{ game.nameGame }}" width="400" height="300">
         <div class="infos">
             <h3>{{ game.nameGame }}</h3>
             <p class="duration">Duration : {{ game.duration }}</p>
