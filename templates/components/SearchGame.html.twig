@@ -1,5 +1,5 @@
 <div class="wrapper" {{ attributes }}>
-    <input type="text" data-model="search" placeholder="Type to search...">
+    <input type="text" data-model="search" placeholder="Type to search..." autofocus>
 
     {% for game in this.game %}
         {{ component('GameCard', {game: game}) }}

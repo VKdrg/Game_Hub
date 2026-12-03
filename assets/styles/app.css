@@ -115,10 +115,21 @@ a:active {
     color: honeydew;
 }
 
-img {
-    border: 1px solid cyan;
+#img-container {
+    display: flex;
+    width: 40rem;
+    height: 24rem;
     border-radius: 1.2rem;
-    background-color: #09738B66;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#img-container img {
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    box-sizing: border-box;
 }
 
 footer {
@@ -209,7 +220,7 @@ footer {
     display: flex;
     flex-direction: row;
     gap: 4rem;
-    padding: 2.4rem 4rem;
+    padding: 3.2rem;
     border: 1px solid linen;
     border-radius: 1.6rem;
     background-color: #02002433;
