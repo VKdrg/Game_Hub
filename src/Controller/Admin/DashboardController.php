@@ -33,7 +33,8 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('GameHub');
+            ->setTitle('GameHub')
+            ->setFaviconPath('favicon.svg');
     }
 
     public function configureMenuItems(): iterable

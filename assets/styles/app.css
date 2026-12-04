@@ -115,23 +115,6 @@ a:active {
     color: honeydew;
 }
 
-#img-container {
-    display: flex;
-    width: 40rem;
-    height: 24rem;
-    border-radius: 1.2rem;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-}
-
-#img-container img {
-    min-width: 100%;
-    min-height: 100%;
-    object-fit: cover;
-    box-sizing: border-box;
-}
-
 footer {
     display: flex;
     justify-content: space-between;
@@ -176,7 +159,8 @@ footer {
     margin-top: 4rem;
 }
 
-.game-home-card, .party-home-card {
+.game-home-card,
+.party-home-card {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -187,19 +171,44 @@ footer {
     margin: 2rem 0;
 }
 
-.party-home-card:hover, .game-home-card:hover {
+.party-home-card:hover,
+.game-home-card:hover {
     border-color: burlywood;
     filter: drop-shadow(8px 8px 16px #02002499);
 }
 
-.party-home-card{
+.party-home-card {
     h3 {
         margin-top: 0;
         width: 32rem;
     }
 }
 
-.age-info, .game-info{
+.display-game-page {
+    display: flex;
+    flex-direction: row;
+    gap: 5.6rem;
+
+    #img-container {
+        display: flex;
+        width: 45vw;
+        height: 50vh;
+        border-radius: 1.2rem;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+
+        img {
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            box-sizing: border-box;
+        }
+    }
+}
+
+.age-info,
+.game-info {
     font-weight: 500;
 }
 
@@ -230,11 +239,29 @@ footer {
     h3 {
         width: 32rem;
     }
+
+
+    #img-container {
+        display: flex;
+        width: 40rem;
+        height: 24rem;
+        border-radius: 1.2rem;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    #img-container img {
+        min-width: 100%;
+        min-height: 100%;
+        object-fit: cover;
+        box-sizing: border-box;
+    }
 }
 
-.card:hover{
+.card:hover {
     border-color: burlywood;
-} 
+}
 
 .infos {
     display: flex;
@@ -294,11 +321,12 @@ footer {
 }
 
 .alert {
-    border-left: 2px solid linen;
-    background-color: #09738B99;
+    border-left: 3px solid linen;
+    background-color: #09738BBF;
     width: fit-content;
-    padding: 1.6rem 4rem 1.6rem 3.2rem;
+    padding: 1.6rem 5.2rem 1.6rem 3.2rem;
     position: absolute;
-    bottom: 3.2rem;
+    bottom: 8rem;
     right: 3.2rem;
+    font-weight: 400;
 }

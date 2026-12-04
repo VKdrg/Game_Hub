@@ -6,8 +6,10 @@
     {{ component('Header') }}
 
     <h1>{{ game.nameGame }}</h1>
-    <section>
-        <img src="" alt="image du jeu" height="500" width="400">
+    <section class="display-game-page">
+        <div id="img-container">
+            <img src="{{ asset('img/' ~ game.nameGame|slug|lower ~ '.webp') }}" alt="picture of {{ game.nameGame }}">
+        </div>
         <div>
             <h2>Description</h2>
             <p>{{ game.description }}</p>
