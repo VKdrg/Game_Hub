@@ -40,11 +40,13 @@ security:
         # All users
         - { path: ^/, roles: PUBLIC_ACCESS }
         - { path: ^/game, roles: PUBLIC_ACCESS }
+        - { path: ^/game/search, roles: PUBLIC_ACCESS }
+        - { path: ^/party, roles: PUBLIC_ACCESS }
         - { path: ^/party/search, roles: PUBLIC_ACCESS }
 
         # Connected users
-        - { path: ^/party, roles: ROLE_USER }
         - { path: ^/party/\d+$, roles: ROLE_USER }
+        - { path: ^/game/\d+$, roles: ROLE_USER }
         # - { path: ^/profile, roles: ROLE_USER }
 
         # Admin only
