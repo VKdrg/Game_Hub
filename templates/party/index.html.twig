@@ -4,13 +4,10 @@
 
 {% block body %}
     {{ component('Header') }}
+
     <h1>List of upcoming parties</h1>
 
-    {% for party in parties %}
-        {{ component('PartyCard', { party: party }) }}
-    {% else %}
-        <p>No upcoming parties.</p>
-    {% endfor %}
+    {{ component('SearchParty') }}
 
     {{ component('Footer') }}
     

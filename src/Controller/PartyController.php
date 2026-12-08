@@ -16,8 +16,10 @@ final class PartyController extends AbstractController
     #[Route('/party', name: 'app_party')]
     public function index(PartyRepository $partyRepository): Response
     {
+        $party = $partyRepository->findAll();
+
         return $this->render('party/index.html.twig', [
-            'parties' => $partyRepository->findAll(),
+            'Party' => $party,
         ]);
     }
 

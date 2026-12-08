@@ -1,0 +1,9 @@
+<div class="wrapper" {{ attributes }}>
+    <input type="text" data-model="search" placeholder="Type to search..." autofocus>
+
+    {% for party in this.party %}
+        {{ component('PartyCard', {party: party}) }}
+    {% else %}
+        <p>No parties matching search terms.</p>
+    {% endfor %}
+</div>

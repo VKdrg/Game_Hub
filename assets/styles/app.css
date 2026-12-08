@@ -234,12 +234,11 @@ footer {
     border-radius: 1.6rem;
     background-color: #02002433;
     margin: 2rem 0;
-    width: 100%;
+    /* width: 100%; */
 
     h3 {
         width: 32rem;
     }
-
 
     #img-container {
         display: flex;
@@ -269,7 +268,7 @@ footer {
     gap: 0.8rem;
 }
 
-#game-grid {
+.display {
     display: flex;
     flex-direction: column;
     padding-inline: 20%;

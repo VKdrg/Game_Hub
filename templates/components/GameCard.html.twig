@@ -1,4 +1,4 @@
-<section id="game-grid">
+<section class="display">
     <a href="{{ path('display_game', {id: game.id}) }}" class="card">
         <div id="img-container">
             <img src="{{ asset('img/' ~ game.nameGame|slug|lower ~ '.webp') }}" alt="picture of {{ game.nameGame }}">
@@ -12,10 +12,6 @@
             {% else %}
                 <p>Ages {{ game.ageMin }}+</p>
             {% endif %}
-    
-            {# <div class="tags">
-                <a href="">categories</a>
-            </div> #}
         </div>
     </a>
 </section>
