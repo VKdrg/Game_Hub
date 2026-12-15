@@ -17,4 +17,5 @@
 ###> symfony/asset-mapper ###
 /public/assets/
 /assets/vendor/
+annexes/
 ###< symfony/asset-mapper ###
